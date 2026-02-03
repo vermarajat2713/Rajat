@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Bhumikaa 🤍</title>
+    <style>
+        /* --- CSS SECTION --- */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            font-family: 'Arial', sans-serif;
+            color: white;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        #main-container {
+            z-index: 10;
+            position: relative;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 80%;
+            max-width: 500px;
+        }
+
+        .hidden { display: none; }
+
+        h1 { font-size: 2rem; margin-bottom: 20px; }
+        .heart-icon { font-size: 50px; margin-bottom: 10px; }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 30px;
+            min-height: 50px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        #yesButton { background-color: #28a745; color: white; }
+        #noButton { background-color: #dc3545; color: white; }
+
+        /* Floating Bubbles & Hearts */
+        .floating-element, .heart-element {
+            position: absolute;
+            bottom: -50px;
+            pointer-events: none;
+            animation: rise 8s infinite linear;
+            z-index: 1;
+        }
+        .floating-element {
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        #success-message h1 {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            animation: pop 0.5s ease-out;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.5); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-container">
+        <div id="proposal-section">
+            <div class="heart-icon">🤍</div>
+            <h1>Will You Be My Valentine <br> <span>bhumikaa? 🤍</span></h1>
+            <div class="buttons">
+                <button id="yesButton" onclick="showSuccess()">Yes! ❤️</button>
+                <button id="noButton" onclick="handleNoClick()">No</button>
+            </div>
+        </div>
+
+        <div id="success-message" class="hidden">
+            <div class="celebration">💍✨💖</div>
+            <h1>I know aap pyaar karte ho mere se and mein bhi bohot pyaar karta hu babyyyyy</h1>
+            <div class="heart-rain">💕💕💕</div>
+        </div>
+    </div>
+
+    <script>
+        /* --- JAVASCRIPT SECTION --- */
+        let noClickCount = 0;
+
+        // 1. Background Animation (Bubbles & Hearts)
+        function createFloatingElements() {
+            const element = document.createElement('div');
+            const isHeart = Math.random() > 0.5;
+            
+            if (isHeart) {
+                element.innerHTML = "❤️";
+                element.className = 'heart-element';
+                element.style.fontSize = Math.random() * 20 + 10 + 'px';
+            } else {
+                element.className = 'floating-element';
+                const size = Math.random() * 30 + 10 + 'px';
+                element.style.width = size;
+                element.style.height = size;
+            }
+
+            element.style.left = Math.random() * 100 + 'vw';
+            element.style.animationDuration = Math.random() * 4 + 6 + 's';
+            document.body.appendChild(element);
+
+            setTimeout(() => { element.remove(); }, 10000);
+        }
+
+        setInterval(createFloatingElements, 400);
+
+        // 2. No Button Logic (Safe Dodge within screen)
+        function handleNoClick() {
+            noClickCount++;
+            const noBtn = document.getElementById('noButton');
+            
+            // Screen boundaries setup
+            const padding = 50;
+            const maxWidth = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxHeight = window.innerHeight - noBtn.offsetHeight - padding;
+
+            const randomX = Math.max(padding, Math.random() * maxWidth);
+            const randomY = Math.max(padding, Math.random() * maxHeight);
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+
+            // Sequence of messages
+            if (noClickCount === 1) {
+                noBtn.innerText = "Think once again";
+            } else if (noClickCount === 2) {
+                noBtn.innerText = "Are you sure?";
+            } else if (noClickCount === 3) {
+                noBtn.innerText = "Please ese mat karo";
+            } else if (noClickCount === 4) {
+                noBtn.innerText = "Thik hai yrr kardo no";
+            } else if (noClickCount >= 5) {
+                noBtn.innerText = "Yes! ❤️";
+                noBtn.style.backgroundColor = "#28a745";
+                noBtn.style.position = 'static'; // Back to normal flow
+                noBtn.onclick = showSuccess;
+            }
+        }
+
+        // 3. Success Function
+        function showSuccess() {
+            document.getElementById('proposal-section').classList.add('hidden');
+            document.getElementById('success-message').classList.remove('hidden');
+            
+            // Make hearts rain faster
+            setInterval(createFloatingElements, 100);
+        }
+    </script>
+</body>
+</html>
